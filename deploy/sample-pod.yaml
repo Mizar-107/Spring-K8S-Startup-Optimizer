@@ -1,0 +1,25 @@
+# Example Spring Boot pod that opts into CPU scale-down after startup.
+# The operator will reduce CPU to 500m once the pod passes its readiness probe.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: springboot-demo
+  annotations:
+    optimize.startup/target-cpu: "0.5"
+spec:
+  containers:
+    - name: app
+      image: my-springboot-app:latest
+      resources:
+        requests:
+          cpu: "2"
+          memory: "512Mi"
+        limits:
+          cpu: "2"
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: /actuator/health/readiness
+          port: 8080
+        initialDelaySeconds: 10
+        periodSeconds: 5

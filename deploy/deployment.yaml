@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cpu-scaledown-controller
+  namespace: kube-system
+  labels:
+    app: cpu-scaledown-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cpu-scaledown-controller
+  template:
+    metadata:
+      labels:
+        app: cpu-scaledown-controller
+    spec:
+      serviceAccountName: cpu-scaledown-controller
+      containers:
+        - name: controller
+          image: spring-k8s-startup-optimizer:latest
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"

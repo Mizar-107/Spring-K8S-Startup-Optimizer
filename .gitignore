@@ -1,0 +1,15 @@
+# Binaries
+manager
+bin/
+
+# Go
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
